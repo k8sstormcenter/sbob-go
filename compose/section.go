@@ -64,6 +64,7 @@ func Section(doc *profile.RuntimeProfile, containerName string, kind ContainerKi
 				RulePolicies:         c.RulePolicies,
 				IdentifiedCallStacks: c.IdentifiedCallStacks,
 				Subtract:             c.Subtract,
+				Until:                c.Until,
 				Extra:                c.Extra,
 			}, true
 		}

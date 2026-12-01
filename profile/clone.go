@@ -90,6 +90,8 @@ func (v Spec) Clone() Spec {
 	v.Containers = cloneEach(v.Containers)
 	v.InitContainers = cloneEach(v.InitContainers)
 	v.EphemeralContainers = cloneEach(v.EphemeralContainers)
+	v.When = cloneEach(v.When)
+	v.Until = v.Until.Clone()
 	v.Extra = cloneExtra(v.Extra)
 	return v
 }
@@ -106,6 +108,7 @@ func (v Container) Clone() Container {
 	v.RulePolicies = clonePolicies(v.RulePolicies)
 	v.IdentifiedCallStacks = cloneRaw(v.IdentifiedCallStacks)
 	v.Subtract = v.Subtract.Clone()
+	v.Until = v.Until.Clone()
 	v.Extra = cloneExtra(v.Extra)
 	return v
 }
@@ -201,4 +204,23 @@ func (v LabelSelectorRequirement) Clone() LabelSelectorRequirement {
 	v.Values = cloneValues(v.Values)
 	v.Extra = cloneExtra(v.Extra)
 	return v
+}
+
+func (v LifecycleCondition) Clone() LifecycleCondition {
+	v.Extra = cloneExtra(v.Extra)
+	return v
+}
+
+func (v *LifecycleUntil) Clone() *LifecycleUntil {
+	if v == nil {
+		return nil
+	}
+	out := *v
+	out.Serve = cloneEach(v.Serve)
+	if v.CapSeconds != nil {
+		c := *v.CapSeconds
+		out.CapSeconds = &c
+	}
+	out.Extra = cloneExtra(v.Extra)
+	return &out
 }
