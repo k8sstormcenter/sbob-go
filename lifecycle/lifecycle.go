@@ -23,6 +23,7 @@ var (
 	ErrWhenInSection = errors.New("when in a per-container section")
 	ErrWhenOnRuntime = errors.New("when on a fragment of class runtime")
 	ErrNoCap         = errors.New("until without capSeconds")
+	ErrUntilWithWhen = errors.New("until on a fragment that carries when")
 )
 
 func Applies(when []profile.LifecycleCondition, state State) bool {
@@ -70,6 +71,9 @@ func Validate(f *profile.RuntimeProfile, class string) error {
 	}
 	if len(f.Spec.When) > 0 && class == "runtime" {
 		return ErrWhenOnRuntime
+	}
+	if len(f.Spec.When) > 0 && carriesUntil(f) {
+		return ErrUntilWithWhen
 	}
 	for _, group := range [][]profile.Container{f.Spec.Containers, f.Spec.InitContainers, f.Spec.EphemeralContainers} {
 		for i := range group {
@@ -144,6 +148,20 @@ func Marks(until *profile.LifecycleUntil, o Observation) bool {
 	case Inbound:
 		for _, p := range until.Serve {
 			if p.Port != nil && *p.Port == o.Port && (p.Protocol == "" || strings.EqualFold(p.Protocol, o.Protocol)) {
+				return true
+			}
+		}
+	}
+	return false
+}
+
+func carriesUntil(f *profile.RuntimeProfile) bool {
+	if f.Spec.Until != nil {
+		return true
+	}
+	for _, group := range [][]profile.Container{f.Spec.Containers, f.Spec.InitContainers, f.Spec.EphemeralContainers} {
+		for i := range group {
+			if group[i].Until != nil {
 				return true
 			}
 		}
