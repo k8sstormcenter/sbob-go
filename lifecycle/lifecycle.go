@@ -24,6 +24,7 @@ var (
 	ErrWhenOnRuntime = errors.New("when on a fragment of class runtime")
 	ErrNoCap         = errors.New("until without capSeconds")
 	ErrUntilWithWhen = errors.New("until on a fragment that carries when")
+	ErrWhenOnHost    = errors.New("when on a host document")
 )
 
 func Applies(when []profile.LifecycleCondition, state State) bool {
@@ -71,6 +72,9 @@ func Validate(f *profile.RuntimeProfile, class string) error {
 	}
 	if len(f.Spec.When) > 0 && class == "runtime" {
 		return ErrWhenOnRuntime
+	}
+	if len(f.Spec.When) > 0 && f.Subject == profile.SubjectHost {
+		return ErrWhenOnHost
 	}
 	if len(f.Spec.When) > 0 && carriesUntil(f) {
 		return ErrUntilWithWhen
