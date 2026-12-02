@@ -107,6 +107,8 @@ type Spec struct {
 	Containers           []Container                `json:"containers,omitempty"`
 	InitContainers       []Container                `json:"initContainers,omitempty"`
 	EphemeralContainers  []Container                `json:"ephemeralContainers,omitempty"`
+	When                 []LifecycleCondition       `json:"when,omitempty"`
+	Until                *LifecycleUntil            `json:"until,omitempty"`
 	Extra                map[string]json.RawMessage `json:"-"`
 	seen                 map[string]bool
 }
@@ -136,6 +138,8 @@ func (v *Spec) UnmarshalJSON(data []byte) error {
 	readField(r, "containers", &n.Containers)
 	readField(r, "initContainers", &n.InitContainers)
 	readField(r, "ephemeralContainers", &n.EphemeralContainers)
+	readField(r, "when", &n.When)
+	readField(r, "until", &n.Until)
 	n.seen, n.Extra, err = r.finish()
 	if err != nil {
 		return err
@@ -165,6 +169,8 @@ func (v Spec) MarshalJSON() ([]byte, error) {
 	writeField(w, "containers", v.Containers, v.Containers == nil)
 	writeField(w, "initContainers", v.InitContainers, v.InitContainers == nil)
 	writeField(w, "ephemeralContainers", v.EphemeralContainers, v.EphemeralContainers == nil)
+	writeField(w, "when", v.When, v.When == nil)
+	writeField(w, "until", v.Until, v.Until == nil)
 	return w.finish()
 }
 
@@ -183,6 +189,7 @@ type Container struct {
 	RulePolicies         map[string]RulePolicy      `json:"rulePolicies,omitempty"`
 	IdentifiedCallStacks json.RawMessage            `json:"identifiedCallStacks,omitempty"`
 	Subtract             *Subtract                  `json:"subtract,omitempty"`
+	Until                *LifecycleUntil            `json:"until,omitempty"`
 	Extra                map[string]json.RawMessage `json:"-"`
 	seen                 map[string]bool
 }
@@ -207,6 +214,7 @@ func (v *Container) UnmarshalJSON(data []byte) error {
 	readField(r, "rulePolicies", &n.RulePolicies)
 	readRaw(r, "identifiedCallStacks", &n.IdentifiedCallStacks)
 	readField(r, "subtract", &n.Subtract)
+	readField(r, "until", &n.Until)
 	n.seen, n.Extra, err = r.finish()
 	if err != nil {
 		return err
@@ -231,6 +239,7 @@ func (v Container) MarshalJSON() ([]byte, error) {
 	writeField(w, "rulePolicies", v.RulePolicies, v.RulePolicies == nil)
 	writeRaw(w, "identifiedCallStacks", v.IdentifiedCallStacks, "[]")
 	writeField(w, "subtract", v.Subtract, v.Subtract == nil)
+	writeField(w, "until", v.Until, v.Until == nil)
 	return w.finish()
 }
 
@@ -519,6 +528,69 @@ func (v NetworkPort) MarshalJSON() ([]byte, error) {
 	writeField(w, "name", v.Name, v.Name == "")
 	writeField(w, "protocol", v.Protocol, v.Protocol == "")
 	writeField(w, "port", v.Port, v.Port == nil)
+	return w.finish()
+}
+
+type LifecycleCondition struct {
+	Scope string                     `json:"scope,omitempty"`
+	State string                     `json:"state,omitempty"`
+	Extra map[string]json.RawMessage `json:"-"`
+	seen  map[string]bool
+}
+
+func (v *LifecycleCondition) UnmarshalJSON(data []byte) error {
+	r, err := readObject(data)
+	if err != nil {
+		return err
+	}
+	n := LifecycleCondition{}
+	readField(r, "scope", &n.Scope)
+	readField(r, "state", &n.State)
+	n.seen, n.Extra, err = r.finish()
+	if err != nil {
+		return err
+	}
+	*v = n
+	return nil
+}
+
+func (v LifecycleCondition) MarshalJSON() ([]byte, error) {
+	w := writeObject(v.seen, v.Extra)
+	writeField(w, "scope", v.Scope, v.Scope == "")
+	writeField(w, "state", v.State, v.State == "")
+	return w.finish()
+}
+
+type LifecycleUntil struct {
+	Exec       string                     `json:"exec,omitempty"`
+	Serve      []NetworkPort              `json:"serve,omitempty"`
+	CapSeconds *int32                     `json:"capSeconds,omitempty"`
+	Extra      map[string]json.RawMessage `json:"-"`
+	seen       map[string]bool
+}
+
+func (v *LifecycleUntil) UnmarshalJSON(data []byte) error {
+	r, err := readObject(data)
+	if err != nil {
+		return err
+	}
+	n := LifecycleUntil{}
+	readField(r, "exec", &n.Exec)
+	readField(r, "serve", &n.Serve)
+	readField(r, "capSeconds", &n.CapSeconds)
+	n.seen, n.Extra, err = r.finish()
+	if err != nil {
+		return err
+	}
+	*v = n
+	return nil
+}
+
+func (v LifecycleUntil) MarshalJSON() ([]byte, error) {
+	w := writeObject(v.seen, v.Extra)
+	writeField(w, "exec", v.Exec, v.Exec == "")
+	writeField(w, "serve", v.Serve, v.Serve == nil)
+	writeField(w, "capSeconds", v.CapSeconds, v.CapSeconds == nil)
 	return w.finish()
 }
 

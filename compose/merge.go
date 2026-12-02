@@ -107,6 +107,7 @@ func Merge(fragments []*profile.RuntimeProfile, opts ...Option) (*profile.Runtim
 		IdentifiedCallStacks: b.stacks,
 		Subtract:             b.subtract,
 		MatchExpressions:     matchExpressions,
+		Until:                b.until,
 		Extra:                b.extra,
 	}
 	if len(matchLabels) > 0 {
@@ -198,6 +199,7 @@ type body struct {
 	policies     map[string]profile.RulePolicy
 	stacks       json.RawMessage
 	subtract     *profile.Subtract
+	until        *profile.LifecycleUntil
 	extra        map[string]json.RawMessage
 }
 
@@ -216,6 +218,7 @@ func specBody(s *profile.Spec) body {
 		policies:     s.RulePolicies,
 		stacks:       s.IdentifiedCallStacks,
 		subtract:     s.Subtract,
+		until:        s.Until,
 		extra:        s.Extra,
 	}
 }
@@ -235,6 +238,7 @@ func containerBody(c *profile.Container) body {
 		policies:     c.RulePolicies,
 		stacks:       c.IdentifiedCallStacks,
 		subtract:     c.Subtract,
+		until:        c.Until,
 		extra:        c.Extra,
 	}
 }
@@ -407,6 +411,7 @@ type section struct {
 	seccomp  json.RawMessage
 	stacks   []json.RawMessage
 	subtract *lists
+	until    *profile.LifecycleUntil
 }
 
 func newSection() *section {
@@ -451,6 +456,9 @@ func (s *section) add(b body) error {
 	if !emptyJSON(b.seccomp) {
 		s.seccomp = cloneRaw(b.seccomp)
 	}
+	if b.until != nil {
+		s.until = b.until.Clone()
+	}
 	if sub := b.subtract; sub != nil {
 		if s.subtract == nil {
 			s.subtract = newLists()
@@ -474,6 +482,7 @@ func (s *section) body() (body, error) {
 		seccomp:      s.seccomp,
 		imageID:      s.imageID,
 		imageTag:     s.imageTag,
+		until:        s.until,
 		extra:        s.extra,
 	}
 	if len(s.policies) > 0 {
@@ -542,6 +551,7 @@ func (g *sectionGroup) containers() ([]profile.Container, error) {
 			RulePolicies:         b.policies,
 			IdentifiedCallStacks: b.stacks,
 			Subtract:             b.subtract,
+			Until:                b.until,
 			Extra:                b.extra,
 		})
 	}
