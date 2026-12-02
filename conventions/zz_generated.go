@@ -3,7 +3,7 @@
 package conventions
 
 const (
-	SpecVersion                             = "0.3.0"
+	SpecVersion                             = "0.3.2"
 	Prefix                                  = "sbob"
 	GroupProfiles                           = "profiles.sbob"
 	GroupRules                              = "rules.sbob"
@@ -66,6 +66,7 @@ const (
 	ValueFragmentClassBase                  = "base"
 	ValueFragmentClassAdmission             = "admission"
 	ValueFragmentClassOverlay               = "overlay"
+	ValueFragmentClassRuntime               = "runtime"
 	LabelVersion                            = "sbob/version"
 	LegacyLabelVersion                      = "signature.kubescape.io/version"
 	LabelGenerator                          = "sbob/generator"
@@ -240,7 +241,7 @@ var Labels = []Entry{
 	{Key: LabelHostFragmentBase, Legacy: LegacyLabelHostFragmentBase, Meaning: "reference to the base fragment of a host document"},
 	{Key: LabelHostFingerprint, Meaning: "first 32 hex digits of the SHA-256 of a learned host fragment's canonical fingerprint parts; absent on the custom fragment"},
 	{Key: LabelBundle, Legacy: LegacyLabelBundle, Meaning: "bundle a signed fragment belongs to"},
-	{Key: LabelFragmentClass, Legacy: LegacyLabelFragmentClass, Values: []string{"base", "admission", "overlay"}, Meaning: "class of a signed fragment"},
+	{Key: LabelFragmentClass, Legacy: LegacyLabelFragmentClass, Values: []string{"base", "admission", "overlay", "runtime"}, Meaning: "class of a signed fragment"},
 	{Key: LabelVersion, Legacy: LegacyLabelVersion, Meaning: "monotonic version of a signed fragment"},
 	{Key: LabelGenerator, Legacy: LegacyLabelGenerator, Meaning: "tool that produced the document"},
 	{Key: LabelGeneratorRef, Legacy: LegacyLabelGeneratorRef, Meaning: "revision of the tool that produced the document"},
