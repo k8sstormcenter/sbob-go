@@ -19,6 +19,8 @@ const (
 	LegacyAPIVersion = LegacyGroup + "/" + Version
 
 	SubjectTypeLabel       = "sbob/subject-type"
+	SubjectTypeContainer   = "container"
+	SubjectTypeNode        = "node"
 	LegacySubjectTypeLabel = "kubescape.io/sbom-type"
 	LegacySubjectTypeNode  = "node"
 )
@@ -64,19 +66,39 @@ func FromLegacy(doc []byte) (*RuntimeProfile, error) {
 	}
 	p.Kind = Kind
 	p.APIVersion = Group + "/" + version
-	p.Subject = subjectFromLabels(p.Metadata.Labels)
+	p.Subject = SubjectFromLabels(p.Metadata.Labels)
 	return p, nil
 }
 
-func subjectFromLabels(labels map[string]string) Subject {
+func SubjectFromLabels(labels map[string]string) Subject {
+	if v, ok := labels[SubjectTypeLabel]; ok {
+		if v == SubjectTypeNode || v == string(SubjectHost) {
+			return SubjectHost
+		}
+		return SubjectContainer
+	}
 	if labels[LegacySubjectTypeLabel] == LegacySubjectTypeNode {
 		return SubjectHost
 	}
-	switch labels[SubjectTypeLabel] {
-	case LegacySubjectTypeNode, string(SubjectHost):
-		return SubjectHost
-	}
 	return SubjectContainer
+}
+
+func SubjectTypeValue(s Subject) string {
+	if s == SubjectHost {
+		return SubjectTypeNode
+	}
+	return SubjectTypeContainer
+}
+
+func WithSubjectType(labels map[string]string, s Subject) map[string]string {
+	out := make(map[string]string, len(labels)+1)
+	for k, v := range labels {
+		if k != LegacySubjectTypeLabel {
+			out[k] = v
+		}
+	}
+	out[SubjectTypeLabel] = SubjectTypeValue(s)
+	return out
 }
 
 func ToLegacy(p *RuntimeProfile) ([]byte, error) {
@@ -94,15 +116,9 @@ func ToLegacy(p *RuntimeProfile) ([]byte, error) {
 	out.Kind = LegacyKind
 	out.APIVersion = LegacyGroup + "/" + version
 	switch p.Subject {
-	case SubjectContainer:
-	case SubjectHost:
-		if out.Metadata.Labels[LegacySubjectTypeLabel] != LegacySubjectTypeNode {
-			labels := make(map[string]string, len(out.Metadata.Labels)+1)
-			for k, v := range out.Metadata.Labels {
-				labels[k] = v
-			}
-			labels[LegacySubjectTypeLabel] = LegacySubjectTypeNode
-			out.Metadata.Labels = labels
+	case SubjectContainer, SubjectHost:
+		if SubjectFromLabels(out.Metadata.Labels) != p.Subject {
+			out.Metadata.Labels = WithSubjectType(out.Metadata.Labels, p.Subject)
 		}
 	default:
 		return nil, fmt.Errorf("unknown subject %q", p.Subject)
