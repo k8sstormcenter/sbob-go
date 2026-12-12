@@ -1,28 +1,22 @@
 package profile
 
 import (
-	"encoding/json"
 	"fmt"
 	"strings"
 
+	"github.com/k8sstormcenter/sbob-go/conventions"
 	"github.com/k8sstormcenter/sbob-go/match"
 )
 
 const (
-	Kind       = "RuntimeProfile"
-	Group      = "profiles.sbob"
-	Version    = "v1beta1"
-	APIVersion = Group + "/" + Version
+	Kind       = conventions.KindRuntimeProfile
+	Group      = conventions.GroupProfiles
+	Version    = conventions.VersionRuntimeProfile
+	APIVersion = conventions.APIVersionRuntimeProfile
 
-	LegacyKind       = "ContainerProfile"
-	LegacyGroup      = "spdx.softwarecomposition.kubescape.io"
-	LegacyAPIVersion = LegacyGroup + "/" + Version
-
-	SubjectTypeLabel       = "sbob/subject-type"
-	SubjectTypeContainer   = "container"
-	SubjectTypeNode        = "node"
-	LegacySubjectTypeLabel = "kubescape.io/sbom-type"
-	LegacySubjectTypeNode  = "node"
+	SubjectTypeLabel     = conventions.LabelSubjectType
+	SubjectTypeContainer = conventions.ValueSubjectTypeContainer
+	SubjectTypeHost      = conventions.ValueSubjectTypeHost
 )
 
 type Invalid struct {
@@ -52,32 +46,8 @@ func (e *WideEntry) Error() string {
 	return fmt.Sprintf("%s: entry %q admits every executable of its directory", e.Field, e.Value)
 }
 
-func FromLegacy(doc []byte) (*RuntimeProfile, error) {
-	p := &RuntimeProfile{}
-	if err := json.Unmarshal(doc, p); err != nil {
-		return nil, err
-	}
-	if p.Kind != LegacyKind {
-		return nil, fmt.Errorf("kind %q is not %s", p.Kind, LegacyKind)
-	}
-	version, ok := strings.CutPrefix(p.APIVersion, LegacyGroup+"/")
-	if !ok || version == "" {
-		return nil, fmt.Errorf("apiVersion %q is not in group %s", p.APIVersion, LegacyGroup)
-	}
-	p.Kind = Kind
-	p.APIVersion = Group + "/" + version
-	p.Subject = SubjectFromLabels(p.Metadata.Labels)
-	return p, nil
-}
-
 func SubjectFromLabels(labels map[string]string) Subject {
-	if v, ok := labels[SubjectTypeLabel]; ok {
-		if v == SubjectTypeNode || v == string(SubjectHost) {
-			return SubjectHost
-		}
-		return SubjectContainer
-	}
-	if labels[LegacySubjectTypeLabel] == LegacySubjectTypeNode {
+	if labels[SubjectTypeLabel] == SubjectTypeHost {
 		return SubjectHost
 	}
 	return SubjectContainer
@@ -85,7 +55,7 @@ func SubjectFromLabels(labels map[string]string) Subject {
 
 func SubjectTypeValue(s Subject) string {
 	if s == SubjectHost {
-		return SubjectTypeNode
+		return SubjectTypeHost
 	}
 	return SubjectTypeContainer
 }
@@ -93,47 +63,10 @@ func SubjectTypeValue(s Subject) string {
 func WithSubjectType(labels map[string]string, s Subject) map[string]string {
 	out := make(map[string]string, len(labels)+1)
 	for k, v := range labels {
-		if k != LegacySubjectTypeLabel {
-			out[k] = v
-		}
+		out[k] = v
 	}
 	out[SubjectTypeLabel] = SubjectTypeValue(s)
 	return out
-}
-
-func ToLegacy(p *RuntimeProfile) ([]byte, error) {
-	if p == nil {
-		return nil, fmt.Errorf("nil profile")
-	}
-	if p.Kind != Kind {
-		return nil, fmt.Errorf("kind %q is not %s", p.Kind, Kind)
-	}
-	version, ok := strings.CutPrefix(p.APIVersion, Group+"/")
-	if !ok || version == "" {
-		return nil, fmt.Errorf("apiVersion %q is not in group %s", p.APIVersion, Group)
-	}
-	out := *p
-	out.Kind = LegacyKind
-	out.APIVersion = LegacyGroup + "/" + version
-	switch p.Subject {
-	case SubjectContainer, SubjectHost:
-		if SubjectFromLabels(out.Metadata.Labels) != p.Subject {
-			out.Metadata.Labels = WithSubjectType(out.Metadata.Labels, p.Subject)
-		}
-	default:
-		return nil, fmt.Errorf("unknown subject %q", p.Subject)
-	}
-	out.Subject = ""
-	if _, had := p.seen["subject"]; had {
-		seen := make(map[string]bool, len(p.seen))
-		for k, v := range p.seen {
-			if k != "subject" {
-				seen[k] = v
-			}
-		}
-		out.seen = seen
-	}
-	return json.Marshal(out)
 }
 
 func Validate(p *RuntimeProfile) []error {
@@ -146,6 +79,8 @@ func Validate(p *RuntimeProfile) []error {
 	}
 	if p.Subject != SubjectContainer && p.Subject != SubjectHost {
 		errs = append(errs, &Invalid{Field: "subject", Reason: fmt.Sprintf("unknown subject %q", p.Subject)})
+	} else if got := p.Metadata.Labels[SubjectTypeLabel]; got != SubjectTypeValue(p.Subject) {
+		errs = append(errs, &Invalid{Field: "metadata.labels[" + SubjectTypeLabel + "]", Reason: fmt.Sprintf("%q does not give the subject %q", got, p.Subject)})
 	}
 	if p.Metadata.Name == "" {
 		errs = append(errs, &Invalid{Field: "metadata.name", Reason: "empty name"})

@@ -14,7 +14,7 @@ func main() {
 	if !ok {
 		panic("matcher self-check failed")
 	}
-	if _, found := conventions.Label(conventions.LegacyLabelUserDefinedProfile); !found {
+	if _, found := conventions.Label(conventions.LabelUserDefinedProfile); !found {
 		panic("conventions self-check failed")
 	}
 	if class, _ := rules.Classify("!cp.was_path_opened(event.containerId, event.path)"); class != rules.Generated {

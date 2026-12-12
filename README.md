@@ -8,23 +8,23 @@ Please read it as an experiment, not as a product: nothing here is stable, and n
 
 Many tools observe what a workload does at runtime, and each describes that behaviour in its own way. We are exploring whether one shared description of expected behaviour could give users the same experience of runtime profiling, whichever tool they use.
 
-Our current goal: the Kubescape node-agent learns a profile, the bobctl CLI uses this library to generalize it into a behaviour document, and the document could then be translated into a few other runtime tools so that they can read it too. Only the first part is being tried out, in a fork; the translation to other tools is an idea we would like to discuss with their maintainers.
+Our current goal: bob-daemon, our fork of the Kubescape node-agent, learns a profile, the bobctl CLI uses this library to generalize it into a behaviour document, and the document could then be translated into a few other runtime tools so that they can read it too. Only the first part is being tried out, in a fork; the translation to other tools is an idea we would like to discuss with their maintainers.
 
 ## The picture
 
-Solid arrows are what the prototype tries out today, in a fork of the Kubescape node-agent, its storage and bobctl. Dashed arrows are ideas only; none of them has been started.
+Solid arrows are what the prototype tries out today, in bob-daemon and bob-keeper, our forks of the Kubescape node-agent and storage, and in bobctl. Dashed arrows are ideas only; none of them has been started.
 
 ```mermaid
 flowchart LR
     subgraph learn["Learn and author"]
-        observe["Kubescape node-agent<br/>records what a container does"]
-        consolidate["Kubescape storage<br/>consolidates learned profiles<br/><i>collapse</i>"]
+        observe["bob-daemon, a Kubescape node-agent fork<br/>records what a container does"]
+        consolidate["bob-keeper, a Kubescape storage fork<br/>consolidates learned profiles<br/><i>collapse</i>"]
         bobctl["bobctl<br/>generalizes, compares, signs<br/><i>collapse · profilediff · profile</i>"]
     end
 
     doc[["Behaviour document"]]
 
-    subgraph ks["Prototype in a Kubescape fork"]
+    subgraph ks["Prototype in our Kubescape forks"]
         admit["storage<br/>checks documents<br/><i>profile · match</i>"]
         project["node-agent<br/>combines documents per container<br/><i>compose</i>"]
         judge_ks["node-agent rules<br/>ask the matcher about each event<br/><i>match</i>"]
@@ -61,12 +61,16 @@ We have not built any of this, and the maintainers of these tools know their des
 
 | where | what the prototype does or might do | packages | state |
 |---|---|---|---|
-| Kubescape node-agent (fork) | combines the documents for a container and checks its events against them | `match`, `compose`, `profile`, `identity`, `conventions`, `collapse` | being tried out |
-| Kubescape storage (fork) | consolidates learned profiles, checks documents when they are stored | `collapse`, `profile`, `match`, `identity`, `conventions` | being tried out |
+| bob-daemon (fork of the Kubescape node-agent) | combines the documents for a container and checks its events against them | `match`, `compose`, `profile`, `identity`, `conventions`, `collapse` | being tried out |
+| bob-keeper (fork of Kubescape storage) | consolidates learned profiles, checks documents when they are stored | `collapse`, `profile`, `match`, `identity`, `conventions` | being tried out |
 | bobctl | generalizes learned profiles, compares, tunes and signs documents | `profile`, `collapse`, `match`, `profilediff`, `conventions` | being tried out |
 | Falco | an idea: generated lists and rules from a document | `compose`, `match`, `rules` | not started |
 | Tetragon | an idea: generated TracingPolicies, plus a checker on its events for what a kernel filter cannot express | `compose`, `match`, `rules` | not started |
 | Kubewarden | an idea: a WebAssembly policy; the library already compiles to WebAssembly | `profile`, `match` | not started |
+
+## Thank you, Kubescape
+
+bob-daemon and bob-keeper are forks of the Kubescape node-agent and Kubescape storage, and this library grew out of them. The runtime profiling we experiment with here was built by the Kubescape project and its community: the eBPF tracing, the learned application profiles, the rule engine and much more. We are deeply grateful to the Kubescape maintainers and contributors for building it in the open and sharing it with everyone. Whatever is useful here stands on their work.
 
 ## Packages
 

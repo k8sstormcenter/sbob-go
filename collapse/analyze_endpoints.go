@@ -184,11 +184,6 @@ func SplitEndpointPortAndPath(endpoint string) (string, string) {
 //     is initially recorded; when the wildcard arrives we sweep `seen` for
 //     same-(path, direction, Internal) specific-port siblings, fold them
 //     into the wildcard, and remove them from the output.
-//
-// This contract was tightened on the back of upstream review on
-// kubescape/storage#316 — a single :0 entry must NOT cause unrelated
-// concrete-port endpoints to be wildcarded; only same-path same-Internal
-// siblings fold.
 func MergeDuplicateEndpoints(endpoints []*Endpoint) []*Endpoint {
 	seen := make(map[string]*Endpoint)
 	var newEndpoints []*Endpoint
