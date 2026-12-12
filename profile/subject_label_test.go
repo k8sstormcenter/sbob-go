@@ -70,3 +70,33 @@ func TestValidateRefusesASubjectLabelThatDiffersFromTheSubject(t *testing.T) {
 		}
 	}
 }
+
+func TestValidateRefusesAnotherGroup(t *testing.T) {
+	cases := []struct {
+		apiVersion string
+		refused    bool
+	}{
+		{APIVersion, false},
+		{Group + "/v2", false},
+		{"spdx.softwarecomposition.kubescape.io/v1beta1", true},
+		{Group, true},
+		{Group + "/", true},
+		{"", true},
+		{"other.example/" + Version, true},
+	}
+	for _, c := range cases {
+		p := &RuntimeProfile{Kind: Kind, APIVersion: c.apiVersion, Subject: SubjectContainer}
+		p.Metadata.Name = "p"
+		p.Metadata.Labels = map[string]string{SubjectTypeLabel: SubjectTypeContainer}
+		refused := false
+		for _, err := range Validate(p) {
+			var inv *Invalid
+			if errors.As(err, &inv) && inv.Field == "apiVersion" {
+				refused = true
+			}
+		}
+		if refused != c.refused {
+			t.Errorf("apiVersion %q: refused %v, want %v", c.apiVersion, refused, c.refused)
+		}
+	}
+}

@@ -77,6 +77,9 @@ func Validate(p *RuntimeProfile) []error {
 	if p.Kind != Kind {
 		errs = append(errs, &Invalid{Field: "kind", Reason: fmt.Sprintf("%q is not %s", p.Kind, Kind)})
 	}
+	if version, ok := strings.CutPrefix(p.APIVersion, Group+"/"); !ok || version == "" || strings.Contains(version, "/") {
+		errs = append(errs, &Invalid{Field: "apiVersion", Reason: fmt.Sprintf("%q is not in group %s", p.APIVersion, Group)})
+	}
 	if p.Subject != SubjectContainer && p.Subject != SubjectHost {
 		errs = append(errs, &Invalid{Field: "subject", Reason: fmt.Sprintf("unknown subject %q", p.Subject)})
 	} else if got := p.Metadata.Labels[SubjectTypeLabel]; got != SubjectTypeValue(p.Subject) {
