@@ -3,226 +3,143 @@
 package conventions
 
 const (
-	SpecVersion                             = "0.3.2"
-	Prefix                                  = "sbob"
-	GroupProfiles                           = "profiles.sbob"
-	GroupRules                              = "rules.sbob"
-	LegacyGroupProfiles                     = "spdx.softwarecomposition.kubescape.io"
-	LegacyGroupRules                        = "kubescape.io"
-	KindRuntimeProfile                      = "RuntimeProfile"
-	VersionRuntimeProfile                   = "v1beta1"
-	APIVersionRuntimeProfile                = "profiles.sbob/v1beta1"
-	ResourceRuntimeProfile                  = "runtimeprofiles"
-	LegacyKindContainerProfile              = "ContainerProfile"
-	LegacyVersionContainerProfile           = "v1beta1"
-	LegacyAPIVersionContainerProfile        = "spdx.softwarecomposition.kubescape.io/v1beta1"
-	LegacyResourceContainerProfile          = "containerprofiles"
-	KindCollapseConfiguration               = "CollapseConfiguration"
-	KindSeccompProfile                      = "SeccompProfile"
-	KindRules                               = "Rules"
-	LegacyVersionRules                      = "v1"
-	LegacyAPIVersionRules                   = "kubescape.io/v1"
-	LegacyResourceRules                     = "rules"
-	KindRuntimeRuleAlertBinding             = "RuntimeRuleAlertBinding"
-	LegacyVersionRuntimeRuleAlertBinding    = "v1"
-	LegacyAPIVersionRuntimeRuleAlertBinding = "kubescape.io/v1"
-	LegacyResourceRuntimeRuleAlertBinding   = "runtimerulealertbindings"
-	StatusInitializing                      = "initializing"
-	StatusReady                             = "ready"
-	StatusCompleted                         = "completed"
-	StatusFailed                            = "failed"
-	StatusTooLarge                          = "too-large"
-	StatusIncomplete                        = "incomplete"
-	StatusMissingRuntime                    = "missing-runtime"
-	CompletionPartial                       = "partial"
-	CompletionComplete                      = "complete"
-	LabelUserDefinedProfile                 = "sbob/user-defined-profile"
-	LegacyLabelUserDefinedProfile           = "kubescape.io/user-defined-profile"
-	LabelProfileRole                        = "sbob/profile-role"
-	LegacyLabelProfileRole                  = "kubescape.io/profile-role"
-	ValueProfileRoleShadow                  = "shadow"
-	ValueProfileRoleSuggestion              = "suggestion"
-	LabelLearning                           = "sbob/learning"
-	LegacyLabelLearning                     = "kubescape.io/learning"
-	LabelInstanceTemplateHash               = "sbob/instance-template-hash"
-	LegacyLabelInstanceTemplateHash         = "kubescape.io/instance-template-hash"
-	LabelHost                               = "sbob/host"
-	LegacyLabelHost                         = "kubescape.io/host"
-	LabelSubjectType                        = "sbob/subject-type"
-	LegacyLabelSbomType                     = "kubescape.io/sbom-type"
-	ValueSubjectTypeContainer               = "container"
-	ValueSubjectTypeNode                    = "node"
-	LabelProfileFragment                    = "sbob/profile-fragment"
-	LegacyLabelProfileFragment              = "kubescape.io/profile-fragment"
-	LabelHostFragment                       = "sbob/host-fragment"
-	LegacyLabelHostFragment                 = "kubescape.io/host-fragment"
-	LabelHostFragmentBase                   = "sbob/host-fragment-base"
-	LegacyLabelHostFragmentBase             = "kubescape.io/host-fragment-base"
-	LabelHostFingerprint                    = "sbob/host-fingerprint"
-	LabelBundle                             = "sbob/bundle"
-	LegacyLabelBundle                       = "signature.kubescape.io/bundle"
-	LabelFragmentClass                      = "sbob/fragment-class"
-	LegacyLabelFragmentClass                = "signature.kubescape.io/fragment-class"
-	ValueFragmentClassBase                  = "base"
-	ValueFragmentClassAdmission             = "admission"
-	ValueFragmentClassOverlay               = "overlay"
-	ValueFragmentClassRuntime               = "runtime"
-	LabelVersion                            = "sbob/version"
-	LegacyLabelVersion                      = "signature.kubescape.io/version"
-	LabelGenerator                          = "sbob/generator"
-	LegacyLabelGenerator                    = "signature.kubescape.io/generator"
-	LabelGeneratorRef                       = "sbob/generator-ref"
-	LegacyLabelGeneratorRef                 = "signature.kubescape.io/generator-ref"
-	LabelMatcherVersion                     = "sbob/matcher-version"
-	LegacyLabelMatcherVersion               = "signature.kubescape.io/matcher-version"
-	LabelIgnore                             = "sbob/ignore"
-	LegacyLabelIgnore                       = "kubescape.io/ignore"
-	LabelTier                               = "sbob/tier"
-	LegacyLabelTier                         = "kubescape.io/tier"
-	ValueTierCore                           = "core"
-	LabelInfra                              = "sbob/infra"
-	LegacyLabelInfra                        = "kubescape.io/infra"
-	LabelNamespace                          = "sbob/namespace"
-	LegacyLabelNamespace                    = "kubescape.io/namespace"
-	LabelNodeGroup                          = "sbob/node-group"
-	LegacyLabelNodeGroup                    = "kubescape.io/node-group"
-	LabelCanary                             = "sbob/canary"
-	LegacyLabelCanary                       = "kubescape.io/canary"
-	LabelUserDefinedNetwork                 = "sbob/user-defined-network"
-	LegacyLabelUserDefinedNetwork           = "kubescape.io/user-defined-network"
-	LabelSuggestedFrom                      = "sbob/suggested-from"
-	LegacyLabelSuggestedFrom                = "kubescape.io/suggested-from"
-	LabelDeltaOf                            = "sbob/delta-of"
-	LegacyLabelDeltaOf                      = "kubescape.io/delta-of"
-	LabelPeerNamespace                      = "sbob/peer-namespace"
-	LegacyLabelPeerNamespace                = "kubescape.io/peer-namespace"
-	LabelPeerWorkload                       = "sbob/peer-workload"
-	LegacyLabelPeerWorkload                 = "kubescape.io/peer-workload"
-	LabelSuggestBundle                      = "sbob/suggest-bundle"
-	LegacyLabelSuggestBundle                = "kubescape.io/suggest-bundle"
-	AnnotationSpecVersion                   = "sbob/spec-version"
-	LegacyAnnotationSpecVersion             = "sbob.io/spec-version"
-	AnnotationHostFingerprintParts          = "sbob/host-fingerprint-parts"
-	AnnotationStatus                        = "sbob/status"
-	LegacyAnnotationStatus                  = "kubescape.io/status"
-	AnnotationCompletion                    = "sbob/completion"
-	LegacyAnnotationCompletion              = "kubescape.io/completion"
-	AnnotationManagedBy                     = "sbob/managed-by"
-	LegacyAnnotationManagedBy               = "kubescape.io/managed-by"
-	ValueManagedByUser                      = "User"
-	AnnotationWorkloadKind                  = "sbob/workload-kind"
-	LegacyAnnotationWorkloadKind            = "kubescape.io/workload-kind"
-	AnnotationWorkloadName                  = "sbob/workload-name"
-	LegacyAnnotationWorkloadName            = "kubescape.io/workload-name"
-	AnnotationWorkloadNamespace             = "sbob/workload-namespace"
-	LegacyAnnotationWorkloadNamespace       = "kubescape.io/workload-namespace"
-	AnnotationWorkloadContainerName         = "sbob/workload-container-name"
-	LegacyAnnotationWorkloadContainerName   = "kubescape.io/workload-container-name"
-	AnnotationWorkloadContainerType         = "sbob/workload-container-type"
-	LegacyAnnotationWorkloadContainerType   = "kubescape.io/workload-container-type"
-	AnnotationWorkloadResourceVersion       = "sbob/workload-resource-version"
-	LegacyAnnotationWorkloadResourceVersion = "kubescape.io/workload-resource-version"
-	AnnotationInstanceID                    = "sbob/instance-id"
-	LegacyAnnotationInstanceID              = "kubescape.io/instance-id"
-	AnnotationWlid                          = "sbob/wlid"
-	LegacyAnnotationWlid                    = "kubescape.io/wlid"
-	AnnotationImageID                       = "sbob/image-id"
-	LegacyAnnotationImageID                 = "kubescape.io/image-id"
-	AnnotationImageTag                      = "sbob/image-tag"
-	LegacyAnnotationImageTag                = "kubescape.io/image-tag"
-	AnnotationImageName                     = "sbob/image-name"
-	LegacyAnnotationImageName               = "kubescape.io/image-name"
-	AnnotationReportTimestamp               = "sbob/report-timestamp"
-	LegacyAnnotationReportTimestamp         = "kubescape.io/report-timestamp"
-	AnnotationPreviousReportTimestamp       = "sbob/previous-report-timestamp"
-	LegacyAnnotationPreviousReportTimestamp = "kubescape.io/previous-report-timestamp"
-	AnnotationReportSeriesID                = "sbob/report-series-id"
-	LegacyAnnotationReportSeriesID          = "kubescape.io/report-series-id"
-	AnnotationResourceSize                  = "sbob/resource-size"
-	LegacyAnnotationResourceSize            = "kubescape.io/resource-size"
-	AnnotationSyncChecksum                  = "sbob/sync-checksum"
-	LegacyAnnotationSyncChecksum            = "kubescape.io/sync-checksum"
-	AnnotationDeflateChecksum               = "sbob/deflate-checksum"
-	LegacyAnnotationDeflateChecksum         = "kubescape.io/deflate-checksum"
-	AnnotationToolVersion                   = "sbob/tool-version"
-	LegacyAnnotationToolVersion             = "kubescape.io/tool-version"
-	AnnotationMaxSniffingTime               = "sbob/max-sniffing-time"
-	LegacyAnnotationMaxSniffingTime         = "kubescape.io/max-sniffing-time"
-	AnnotationPersisted                     = "sbob/persisted"
-	LegacyAnnotationPersisted               = "kubescape.io/persisted"
-	AnnotationResidualStamp                 = "sbob/residual-stamp"
-	LegacyAnnotationResidualStamp           = "kubescape.io/residual-stamp"
-	AnnotationLastUpdate                    = "sbob/last-update"
-	LegacyAnnotationLastUpdate              = "kubescape.io/last-update"
-	AnnotationLastChecked                   = "sbob/last-checked"
-	LegacyAnnotationLastChecked             = "kubescape.io/last-checked"
-	AnnotationOtelTraceparent               = "sbob/otel-traceparent"
-	LegacyAnnotationOtelTraceparent         = "kubescape.io/otel-traceparent"
-	AnnotationOtelSpanID                    = "sbob/otel-span-id"
-	LegacyAnnotationOtelSpanID              = "kubescape.io/otel-span-id"
-	AnnotationBundleManifest                = "sbob/bundle-manifest"
-	LegacyAnnotationBundleManifest          = "signature.kubescape.io/bundle-manifest"
-	AnnotationContent                       = "sbob/content"
-	LegacyAnnotationContent                 = "signature.kubescape.io/content"
-	AnnotationSignature                     = "sbob/signature"
-	LegacyAnnotationSignature               = "signature.kubescape.io/signature"
-	AnnotationCertificate                   = "sbob/certificate"
-	LegacyAnnotationCertificate             = "signature.kubescape.io/certificate"
-	AnnotationIdentity                      = "sbob/identity"
-	LegacyAnnotationIdentity                = "signature.kubescape.io/identity"
-	AnnotationIssuer                        = "sbob/issuer"
-	LegacyAnnotationIssuer                  = "signature.kubescape.io/issuer"
-	AnnotationTimestamp                     = "sbob/timestamp"
-	LegacyAnnotationTimestamp               = "signature.kubescape.io/timestamp"
-	AnnotationWorkloadAPIGroup              = "sbob/workload-api-group"
-	LegacyAnnotationWorkloadAPIGroup        = "kubescape.io/workload-api-group"
-	AnnotationWorkloadAPIVersion            = "sbob/workload-api-version"
-	LegacyAnnotationWorkloadAPIVersion      = "kubescape.io/workload-api-version"
-	AnnotationTimeline                      = "sbob/timeline"
-	LegacyAnnotationTimeline                = "kubescape.io/timeline"
-	AnnotationSuggestRequest                = "sbob/suggest-request"
-	LegacyAnnotationSuggestRequest          = "kubescape.io/suggest-request"
-	AnnotationSuggestKind                   = "sbob/suggest-kind"
-	LegacyAnnotationSuggestKind             = "kubescape.io/suggest-kind"
-	ValueSuggestKindFull                    = "full"
-	ValueSuggestKindDelta                   = "delta"
-	AnnotationSuggestionSHA256              = "sbob/suggestion-sha256"
-	LegacyAnnotationSuggestionSHA256        = "kubescape.io/suggestion-sha256"
-	AnnotationSuggestionSourceRV            = "sbob/suggestion-source-rv"
-	LegacyAnnotationSuggestionSourceRV      = "kubescape.io/suggestion-source-rv"
-	AnnotationSuggestionVersion             = "sbob/suggestion-version"
-	LegacyAnnotationSuggestionVersion       = "kubescape.io/suggestion-version"
-	AnnotationCreatedBy                     = "sbob/created-by"
-	LegacyAnnotationCreatedBy               = "kubescape.io/created-by"
-	AnnotationExpiresAt                     = "sbob/expires-at"
-	LegacyAnnotationExpiresAt               = "kubescape.io/expires-at"
-	AnnotationEvidence                      = "sbob/evidence"
-	LegacyAnnotationEvidence                = "kubescape.io/evidence"
-	ValueEvidenceClient                     = "client"
-	ValueEvidenceShadow                     = "shadow"
-	ValueEvidenceBoth                       = "both"
-	AnnotationPeerSelf                      = "sbob/peer-self"
-	LegacyAnnotationPeerSelf                = "kubescape.io/peer-self"
-	AnnotationDeltaBaseOnly                 = "sbob/delta-base-only"
-	LegacyAnnotationDeltaBaseOnly           = "kubescape.io/delta-base-only"
-	AnnotationRekorBundle                   = "sbob/rekor-bundle"
-	LegacyAnnotationRekorBundle             = "signature.kubescape.io/rekor-bundle"
-	ImageLabelSpecVersion                   = "sbob.spec-version"
-	ImageLabelLibraryVersion                = "sbob.library-version"
+	SpecVersion                       = "0.4.0"
+	Prefix                            = "sbob"
+	GroupProfiles                     = "profiles.sbob"
+	GroupRules                        = "rules.sbob"
+	KindRuntimeProfile                = "RuntimeProfile"
+	VersionRuntimeProfile             = "v1beta1"
+	APIVersionRuntimeProfile          = "profiles.sbob/v1beta1"
+	ResourceRuntimeProfile            = "runtimeprofiles"
+	KindCollapseConfiguration         = "CollapseConfiguration"
+	VersionCollapseConfiguration      = "v1beta1"
+	APIVersionCollapseConfiguration   = "profiles.sbob/v1beta1"
+	ResourceCollapseConfiguration     = "collapseconfigurations"
+	KindSeccompProfile                = "SeccompProfile"
+	VersionSeccompProfile             = "v1beta1"
+	APIVersionSeccompProfile          = "profiles.sbob/v1beta1"
+	ResourceSeccompProfile            = "seccompprofiles"
+	KindRules                         = "Rules"
+	VersionRules                      = "v1"
+	APIVersionRules                   = "rules.sbob/v1"
+	ResourceRules                     = "rules"
+	KindRuntimeRuleAlertBinding       = "RuntimeRuleAlertBinding"
+	VersionRuntimeRuleAlertBinding    = "v1"
+	APIVersionRuntimeRuleAlertBinding = "rules.sbob/v1"
+	ResourceRuntimeRuleAlertBinding   = "runtimerulealertbindings"
+	StatusInitializing                = "initializing"
+	StatusReady                       = "ready"
+	StatusCompleted                   = "completed"
+	StatusFailed                      = "failed"
+	StatusTooLarge                    = "too-large"
+	StatusIncomplete                  = "incomplete"
+	StatusMissingRuntime              = "missing-runtime"
+	CompletionPartial                 = "partial"
+	CompletionComplete                = "complete"
+	LabelUserDefinedProfile           = "sbob/user-defined-profile"
+	LabelProfileRole                  = "sbob/profile-role"
+	ValueProfileRoleShadow            = "shadow"
+	ValueProfileRoleSuggestion        = "suggestion"
+	LabelLearning                     = "sbob/learning"
+	LabelInstanceTemplateHash         = "sbob/instance-template-hash"
+	LabelSubjectType                  = "sbob/subject-type"
+	ValueSubjectTypeContainer         = "container"
+	ValueSubjectTypeHost              = "host"
+	LabelProfileFragment              = "sbob/profile-fragment"
+	LabelHostFragment                 = "sbob/host-fragment"
+	LabelHostFragmentBase             = "sbob/host-fragment-base"
+	LabelHostFingerprint              = "sbob/host-fingerprint"
+	LabelBundle                       = "sbob/bundle"
+	LabelFragmentClass                = "sbob/fragment-class"
+	ValueFragmentClassBase            = "base"
+	ValueFragmentClassAdmission       = "admission"
+	ValueFragmentClassOverlay         = "overlay"
+	ValueFragmentClassRuntime         = "runtime"
+	LabelVersion                      = "sbob/version"
+	LabelGenerator                    = "sbob/generator"
+	LabelGeneratorRef                 = "sbob/generator-ref"
+	LabelMatcherVersion               = "sbob/matcher-version"
+	LabelIgnore                       = "sbob/ignore"
+	LabelTier                         = "sbob/tier"
+	ValueTierCore                     = "core"
+	LabelInfra                        = "sbob/infra"
+	LabelNamespace                    = "sbob/namespace"
+	LabelNodeGroup                    = "sbob/node-group"
+	LabelCanary                       = "sbob/canary"
+	LabelSuggestedFrom                = "sbob/suggested-from"
+	LabelDeltaOf                      = "sbob/delta-of"
+	LabelPeerNamespace                = "sbob/peer-namespace"
+	LabelPeerWorkload                 = "sbob/peer-workload"
+	LabelSuggestBundle                = "sbob/suggest-bundle"
+	LabelWorkloadAPIGroup             = "sbob/workload-api-group"
+	LabelWorkloadAPIVersion           = "sbob/workload-api-version"
+	LabelWorkloadNamespace            = "sbob/workload-namespace"
+	LabelWorkloadKind                 = "sbob/workload-kind"
+	LabelWorkloadName                 = "sbob/workload-name"
+	LabelWorkloadContainerName        = "sbob/workload-container-name"
+	LabelWorkloadResourceVersion      = "sbob/workload-resource-version"
+	LabelLearningPeriod               = "sbob/learning-period"
+	AnnotationSpecVersion             = "sbob/spec-version"
+	AnnotationHostFingerprintParts    = "sbob/host-fingerprint-parts"
+	AnnotationStatus                  = "sbob/status"
+	AnnotationCompletion              = "sbob/completion"
+	AnnotationManagedBy               = "sbob/managed-by"
+	ValueManagedByUser                = "User"
+	AnnotationWorkloadContainerType   = "sbob/workload-container-type"
+	AnnotationInstanceID              = "sbob/instance-id"
+	AnnotationWlid                    = "sbob/wlid"
+	AnnotationImageID                 = "sbob/image-id"
+	AnnotationImageTag                = "sbob/image-tag"
+	AnnotationImageName               = "sbob/image-name"
+	AnnotationReportTimestamp         = "sbob/report-timestamp"
+	AnnotationPreviousReportTimestamp = "sbob/previous-report-timestamp"
+	AnnotationReportSeriesID          = "sbob/report-series-id"
+	AnnotationResourceSize            = "sbob/resource-size"
+	AnnotationSyncChecksum            = "sbob/sync-checksum"
+	AnnotationSpecChecksum            = "sbob/spec-checksum"
+	AnnotationToolVersion             = "sbob/tool-version"
+	AnnotationPersisted               = "sbob/persisted"
+	AnnotationResidualStamp           = "sbob/residual-stamp"
+	AnnotationLastUpdate              = "sbob/last-update"
+	AnnotationLastChecked             = "sbob/last-checked"
+	AnnotationOtelTraceparent         = "sbob/otel-traceparent"
+	AnnotationOtelSpanID              = "sbob/otel-span-id"
+	AnnotationBundleManifest          = "sbob/bundle-manifest"
+	AnnotationContent                 = "sbob/content"
+	AnnotationSignature               = "sbob/signature"
+	AnnotationCertificate             = "sbob/certificate"
+	AnnotationIdentity                = "sbob/identity"
+	AnnotationIssuer                  = "sbob/issuer"
+	AnnotationTimestamp               = "sbob/timestamp"
+	AnnotationTimeline                = "sbob/timeline"
+	AnnotationSuggestRequest          = "sbob/suggest-request"
+	AnnotationSuggestKind             = "sbob/suggest-kind"
+	ValueSuggestKindFull              = "full"
+	ValueSuggestKindDelta             = "delta"
+	AnnotationSuggestionSHA256        = "sbob/suggestion-sha256"
+	AnnotationSuggestionSourceRV      = "sbob/suggestion-source-rv"
+	AnnotationSuggestionVersion       = "sbob/suggestion-version"
+	AnnotationCreatedBy               = "sbob/created-by"
+	AnnotationExpiresAt               = "sbob/expires-at"
+	AnnotationEvidence                = "sbob/evidence"
+	ValueEvidenceClient               = "client"
+	ValueEvidenceShadow               = "shadow"
+	ValueEvidenceBoth                 = "both"
+	AnnotationPeerSelf                = "sbob/peer-self"
+	AnnotationDeltaBaseOnly           = "sbob/delta-base-only"
+	AnnotationRekorBundle             = "sbob/rekor-bundle"
+	ImageLabelSpecVersion             = "sbob.spec-version"
+	ImageLabelLibraryVersion          = "sbob.library-version"
 )
-
-var LegacyPrefixes = []string{"kubescape.io", "signature.kubescape.io"}
 
 var APIGroups = []string{GroupProfiles, GroupRules}
 
-var LegacyAPIGroups = []string{LegacyGroupProfiles, LegacyGroupRules}
-
 var Kinds = []Kind{
-	{Name: KindRuntimeProfile, Group: GroupProfiles, Version: VersionRuntimeProfile, Resource: ResourceRuntimeProfile, LegacyName: LegacyKindContainerProfile, LegacyGroup: LegacyGroupProfiles, LegacyVersion: LegacyVersionContainerProfile, LegacyResource: LegacyResourceContainerProfile, SubjectValues: []string{"container", "host"}},
-	{Name: KindCollapseConfiguration, Group: GroupProfiles, LegacyGroup: LegacyGroupProfiles},
-	{Name: KindSeccompProfile, Group: GroupProfiles, LegacyGroup: LegacyGroupProfiles},
-	{Name: KindRules, Group: GroupRules, LegacyGroup: LegacyGroupRules, LegacyVersion: LegacyVersionRules, LegacyResource: LegacyResourceRules},
-	{Name: KindRuntimeRuleAlertBinding, Group: GroupRules, LegacyGroup: LegacyGroupRules, LegacyVersion: LegacyVersionRuntimeRuleAlertBinding, LegacyResource: LegacyResourceRuntimeRuleAlertBinding},
+	{Name: KindRuntimeProfile, Group: GroupProfiles, Version: VersionRuntimeProfile, Resource: ResourceRuntimeProfile, SubjectValues: []string{"container", "host"}},
+	{Name: KindCollapseConfiguration, Group: GroupProfiles, Version: VersionCollapseConfiguration, Resource: ResourceCollapseConfiguration},
+	{Name: KindSeccompProfile, Group: GroupProfiles, Version: VersionSeccompProfile, Resource: ResourceSeccompProfile},
+	{Name: KindRules, Group: GroupRules, Version: VersionRules, Resource: ResourceRules},
+	{Name: KindRuntimeRuleAlertBinding, Group: GroupRules, Version: VersionRuntimeRuleAlertBinding, Resource: ResourceRuntimeRuleAlertBinding},
 }
 
 var StatusValues = []string{StatusInitializing, StatusReady, StatusCompleted, StatusFailed, StatusTooLarge, StatusIncomplete, StatusMissingRuntime}
@@ -230,103 +147,89 @@ var StatusValues = []string{StatusInitializing, StatusReady, StatusCompleted, St
 var CompletionValues = []string{CompletionPartial, CompletionComplete}
 
 var Labels = []Entry{
-	{Key: LabelUserDefinedProfile, Legacy: LegacyLabelUserDefinedProfile, Meaning: "binding label on a Pod or Node naming the authored document"},
-	{Key: LabelProfileRole, Legacy: LegacyLabelProfileRole, Values: []string{"shadow", "suggestion"}, Meaning: "role of a learned document or of a proposal computed from one"},
-	{Key: LabelLearning, Legacy: LegacyLabelLearning, Meaning: "legacy learning marker, inert for governance"},
-	{Key: LabelInstanceTemplateHash, Legacy: LegacyLabelInstanceTemplateHash, Meaning: "workload template hash the learned document was recorded for"},
-	{Key: LabelHost, Legacy: LegacyLabelHost, Meaning: "host document marker read by storage cleanup"},
-	{Key: LabelSubjectType, Legacy: LegacyLabelSbomType, Values: []string{"container", "node"}, Meaning: "legacy identity of a host document, replaced by the subject field"},
-	{Key: LabelProfileFragment, Legacy: LegacyLabelProfileFragment, Meaning: "fragment marker on an authored container document"},
-	{Key: LabelHostFragment, Legacy: LegacyLabelHostFragment, Meaning: "fragment class marker on an authored host document"},
-	{Key: LabelHostFragmentBase, Legacy: LegacyLabelHostFragmentBase, Meaning: "reference to the base fragment of a host document"},
+	{Key: LabelUserDefinedProfile, Meaning: "binding label on a Pod or Node naming the authored document"},
+	{Key: LabelProfileRole, Values: []string{"shadow", "suggestion"}, Meaning: "role of a learned document or of a proposal computed from one"},
+	{Key: LabelLearning, Meaning: "learning marker on a pod, inert for governance"},
+	{Key: LabelInstanceTemplateHash, Meaning: "workload template hash the learned document was recorded for"},
+	{Key: LabelSubjectType, Values: []string{"container", "host"}, Meaning: "what a learned or authored document describes, a container or a host; every document carries it"},
+	{Key: LabelProfileFragment, Meaning: "fragment marker on an authored container document"},
+	{Key: LabelHostFragment, Meaning: "fragment class marker on an authored host document"},
+	{Key: LabelHostFragmentBase, Meaning: "reference to the base fragment of a host document"},
 	{Key: LabelHostFingerprint, Meaning: "first 32 hex digits of the SHA-256 of the sbob/host-fingerprint-parts value of the same document; on a learned host fragment (absent on the custom fragment) and on a learned container document"},
-	{Key: LabelBundle, Legacy: LegacyLabelBundle, Meaning: "bundle a signed fragment belongs to"},
-	{Key: LabelFragmentClass, Legacy: LegacyLabelFragmentClass, Values: []string{"base", "admission", "overlay", "runtime"}, Meaning: "class of a signed fragment"},
-	{Key: LabelVersion, Legacy: LegacyLabelVersion, Meaning: "monotonic version of a signed fragment"},
-	{Key: LabelGenerator, Legacy: LegacyLabelGenerator, Meaning: "tool that produced the document"},
-	{Key: LabelGeneratorRef, Legacy: LegacyLabelGeneratorRef, Meaning: "revision of the tool that produced the document"},
-	{Key: LabelMatcherVersion, Legacy: LegacyLabelMatcherVersion, Meaning: "grammar version the document was authored against"},
-	{Key: LabelIgnore, Legacy: LegacyLabelIgnore, Meaning: "namespace or workload excluded from tracing"},
-	{Key: LabelTier, Legacy: LegacyLabelTier, Values: []string{"core"}, Meaning: "namespace tier label of the operator's own namespace"},
-	{Key: LabelInfra, Legacy: LegacyLabelInfra, Meaning: "infrastructure namespace marker"},
-	{Key: LabelNamespace, Legacy: LegacyLabelNamespace, Meaning: "namespace marker written by the chart"},
-	{Key: LabelNodeGroup, Legacy: LegacyLabelNodeGroup, Meaning: "node group a host document template applies to"},
-	{Key: LabelCanary, Legacy: LegacyLabelCanary, Meaning: "canary workload marker of the standing live check"},
-	{Key: LabelUserDefinedNetwork, Legacy: LegacyLabelUserDefinedNetwork, Meaning: "legacy binding label of a network document, retired with the merged document"},
-	{Key: LabelSuggestedFrom, Legacy: LegacyLabelSuggestedFrom, Meaning: "learned document a proposal was computed from"},
-	{Key: LabelDeltaOf, Legacy: LegacyLabelDeltaOf, Meaning: "authored document or bundle a proposed fragment adds to"},
-	{Key: LabelPeerNamespace, Legacy: LegacyLabelPeerNamespace, Meaning: "namespace of the client workload a proposed ingress fragment admits"},
-	{Key: LabelPeerWorkload, Legacy: LegacyLabelPeerWorkload, Meaning: "client workload a proposed ingress fragment admits"},
-	{Key: LabelSuggestBundle, Legacy: LegacyLabelSuggestBundle, Meaning: "bundle a pod asks its proposals to be made for; read from the pod as a label, then as an annotation"},
+	{Key: LabelBundle, Meaning: "bundle a signed fragment belongs to"},
+	{Key: LabelFragmentClass, Values: []string{"base", "admission", "overlay", "runtime"}, Meaning: "class of a signed fragment"},
+	{Key: LabelVersion, Meaning: "monotonic version of a signed fragment"},
+	{Key: LabelGenerator, Meaning: "tool that produced the document"},
+	{Key: LabelGeneratorRef, Meaning: "revision of the tool that produced the document"},
+	{Key: LabelMatcherVersion, Meaning: "grammar version the document was authored against"},
+	{Key: LabelIgnore, Meaning: "namespace or workload excluded from tracing"},
+	{Key: LabelTier, Values: []string{"core"}, Meaning: "namespace tier label of the operator's own namespace"},
+	{Key: LabelInfra, Meaning: "infrastructure namespace marker"},
+	{Key: LabelNamespace, Meaning: "namespace marker written by the chart"},
+	{Key: LabelNodeGroup, Meaning: "node group a host document template applies to"},
+	{Key: LabelCanary, Meaning: "canary workload marker of the standing live check"},
+	{Key: LabelSuggestedFrom, Meaning: "learned document a proposal was computed from"},
+	{Key: LabelDeltaOf, Meaning: "authored document or bundle a proposed fragment adds to"},
+	{Key: LabelPeerNamespace, Meaning: "namespace of the client workload a proposed ingress fragment admits"},
+	{Key: LabelPeerWorkload, Meaning: "client workload a proposed ingress fragment admits"},
+	{Key: LabelSuggestBundle, Meaning: "bundle a pod asks its proposals to be made for; read from the pod as a label, then as an annotation"},
+	{Key: LabelWorkloadAPIGroup, Meaning: "API group of the workload the document was recorded for"},
+	{Key: LabelWorkloadAPIVersion, Meaning: "API version of the workload the document was recorded for"},
+	{Key: LabelWorkloadNamespace, Meaning: "namespace of the workload"},
+	{Key: LabelWorkloadKind, Meaning: "kind of the top-level workload, Node for a host document"},
+	{Key: LabelWorkloadName, Meaning: "name of the top-level workload, the node name for a host document"},
+	{Key: LabelWorkloadContainerName, Meaning: "container name, or the host fragment name for a host document"},
+	{Key: LabelWorkloadResourceVersion, Meaning: "resource version of the workload the document was recorded for"},
+	{Key: LabelLearningPeriod, Meaning: "learning period a pod asks for, a duration such as 10m, read from the pod labels"},
 }
 
 var Annotations = []Entry{
-	{Key: AnnotationSpecVersion, Legacy: LegacyAnnotationSpecVersion, Meaning: "specification version the document conforms to"},
+	{Key: AnnotationSpecVersion, Meaning: "specification version the document conforms to"},
 	{Key: AnnotationHostFingerprintParts, Meaning: "compact JSON with sorted keys of the fields a learned document was produced on, unknown fields left out (host fragment kernel - kernelRelease, kernelBuild, arch; packages - osID, osVersion, packageDB, arch; runtime - runtime, runtimeVersion, cni, cniVersion, arch; learned container document - kernelRelease, kernelBuild, osImage, arch, runtime, runtimeVersion, kubeletVersion, cgroupVersion)"},
-	{Key: AnnotationStatus, Legacy: LegacyAnnotationStatus, Values: []string{"initializing", "ready", "completed", "failed", "too-large", "incomplete", "missing-runtime"}, Meaning: "learning status of a learned document"},
-	{Key: AnnotationCompletion, Legacy: LegacyAnnotationCompletion, Values: []string{"partial", "complete"}, Meaning: "completion of a learned document"},
-	{Key: AnnotationManagedBy, Legacy: LegacyAnnotationManagedBy, Values: []string{"User"}, Meaning: "an authored document; annotation only, exact value"},
-	{Key: AnnotationWorkloadKind, Legacy: LegacyAnnotationWorkloadKind},
-	{Key: AnnotationWorkloadName, Legacy: LegacyAnnotationWorkloadName},
-	{Key: AnnotationWorkloadNamespace, Legacy: LegacyAnnotationWorkloadNamespace},
-	{Key: AnnotationWorkloadContainerName, Legacy: LegacyAnnotationWorkloadContainerName},
-	{Key: AnnotationWorkloadContainerType, Legacy: LegacyAnnotationWorkloadContainerType},
-	{Key: AnnotationWorkloadResourceVersion, Legacy: LegacyAnnotationWorkloadResourceVersion},
-	{Key: AnnotationInstanceID, Legacy: LegacyAnnotationInstanceID},
-	{Key: AnnotationWlid, Legacy: LegacyAnnotationWlid, Meaning: "workload identifier string; replaced by the identity fields"},
-	{Key: AnnotationImageID, Legacy: LegacyAnnotationImageID},
-	{Key: AnnotationImageTag, Legacy: LegacyAnnotationImageTag},
-	{Key: AnnotationImageName, Legacy: LegacyAnnotationImageName},
-	{Key: AnnotationReportTimestamp, Legacy: LegacyAnnotationReportTimestamp},
-	{Key: AnnotationPreviousReportTimestamp, Legacy: LegacyAnnotationPreviousReportTimestamp},
-	{Key: AnnotationReportSeriesID, Legacy: LegacyAnnotationReportSeriesID},
-	{Key: AnnotationResourceSize, Legacy: LegacyAnnotationResourceSize},
-	{Key: AnnotationSyncChecksum, Legacy: LegacyAnnotationSyncChecksum},
-	{Key: AnnotationDeflateChecksum, Legacy: LegacyAnnotationDeflateChecksum},
-	{Key: AnnotationToolVersion, Legacy: LegacyAnnotationToolVersion},
-	{Key: AnnotationMaxSniffingTime, Legacy: LegacyAnnotationMaxSniffingTime},
-	{Key: AnnotationPersisted, Legacy: LegacyAnnotationPersisted},
-	{Key: AnnotationResidualStamp, Legacy: LegacyAnnotationResidualStamp},
-	{Key: AnnotationLastUpdate, Legacy: LegacyAnnotationLastUpdate},
-	{Key: AnnotationLastChecked, Legacy: LegacyAnnotationLastChecked},
-	{Key: AnnotationOtelTraceparent, Legacy: LegacyAnnotationOtelTraceparent},
-	{Key: AnnotationOtelSpanID, Legacy: LegacyAnnotationOtelSpanID},
-	{Key: AnnotationBundleManifest, Legacy: LegacyAnnotationBundleManifest, Meaning: "the bundle manifest a signed fragment commits to"},
-	{Key: AnnotationContent, Legacy: LegacyAnnotationContent, Meaning: "signed content of a fragment"},
-	{Key: AnnotationSignature, Legacy: LegacyAnnotationSignature},
-	{Key: AnnotationCertificate, Legacy: LegacyAnnotationCertificate},
-	{Key: AnnotationIdentity, Legacy: LegacyAnnotationIdentity, Meaning: "signer identity of a signed fragment"},
-	{Key: AnnotationIssuer, Legacy: LegacyAnnotationIssuer, Meaning: "issuer of the signer identity"},
-	{Key: AnnotationTimestamp, Legacy: LegacyAnnotationTimestamp, Meaning: "signing time of a fragment"},
-	{Key: AnnotationWorkloadAPIGroup, Legacy: LegacyAnnotationWorkloadAPIGroup},
-	{Key: AnnotationWorkloadAPIVersion, Legacy: LegacyAnnotationWorkloadAPIVersion},
-	{Key: AnnotationTimeline, Legacy: LegacyAnnotationTimeline, Meaning: "governance transitions of the recorded container, written by the agent and kept by storage across updates"},
-	{Key: AnnotationSuggestRequest, Legacy: LegacyAnnotationSuggestRequest, Meaning: "request identifier a pod asks a proposal with, carried onto the proposal"},
-	{Key: AnnotationSuggestKind, Legacy: LegacyAnnotationSuggestKind, Values: []string{"full", "delta"}, Meaning: "kind of proposal a pod asks for"},
-	{Key: AnnotationSuggestionSHA256, Legacy: LegacyAnnotationSuggestionSHA256, Meaning: "digest of the proposed content, compared before a proposal is rewritten"},
-	{Key: AnnotationSuggestionSourceRV, Legacy: LegacyAnnotationSuggestionSourceRV, Meaning: "resource version of the learned document a proposal was computed from"},
-	{Key: AnnotationSuggestionVersion, Legacy: LegacyAnnotationSuggestionVersion, Meaning: "counter raised each time the content of a proposal changes"},
-	{Key: AnnotationCreatedBy, Legacy: LegacyAnnotationCreatedBy, Meaning: "component that wrote a proposal"},
-	{Key: AnnotationExpiresAt, Legacy: LegacyAnnotationExpiresAt, Meaning: "time after which an unaccepted proposal is withdrawn, RFC 3339"},
-	{Key: AnnotationEvidence, Legacy: LegacyAnnotationEvidence, Values: []string{"client", "shadow", "both"}, Meaning: "where the traffic behind a proposed ingress fragment was seen, at the client, in the learned document of the target, or both"},
-	{Key: AnnotationPeerSelf, Legacy: LegacyAnnotationPeerSelf, Meaning: "the client of a proposed ingress fragment is the workload itself"},
-	{Key: AnnotationDeltaBaseOnly, Legacy: LegacyAnnotationDeltaBaseOnly, Meaning: "sections in which the learned document holds values the governing one lacks and that a proposed overlay fragment leaves to the base fragment, comma separated"},
-	{Key: AnnotationRekorBundle, Legacy: LegacyAnnotationRekorBundle, Meaning: "transparency log bundle of a signed fragment"},
+	{Key: AnnotationStatus, Values: []string{"initializing", "ready", "completed", "failed", "too-large", "incomplete", "missing-runtime"}, Meaning: "learning status of a learned document"},
+	{Key: AnnotationCompletion, Values: []string{"partial", "complete"}, Meaning: "completion of a learned document"},
+	{Key: AnnotationManagedBy, Values: []string{"User"}, Meaning: "an authored document; annotation only, exact value"},
+	{Key: AnnotationWorkloadContainerType},
+	{Key: AnnotationInstanceID},
+	{Key: AnnotationWlid, Meaning: "workload identifier string of the cluster, namespace, kind and name of the workload"},
+	{Key: AnnotationImageID},
+	{Key: AnnotationImageTag},
+	{Key: AnnotationImageName},
+	{Key: AnnotationReportTimestamp},
+	{Key: AnnotationPreviousReportTimestamp},
+	{Key: AnnotationReportSeriesID},
+	{Key: AnnotationResourceSize},
+	{Key: AnnotationSyncChecksum},
+	{Key: AnnotationSpecChecksum, Meaning: "checksum of the stored spec, written by the storage when it stores a learned document"},
+	{Key: AnnotationToolVersion},
+	{Key: AnnotationPersisted},
+	{Key: AnnotationResidualStamp},
+	{Key: AnnotationLastUpdate},
+	{Key: AnnotationLastChecked},
+	{Key: AnnotationOtelTraceparent},
+	{Key: AnnotationOtelSpanID},
+	{Key: AnnotationBundleManifest, Meaning: "the bundle manifest a signed fragment commits to"},
+	{Key: AnnotationContent, Meaning: "signed content of a fragment"},
+	{Key: AnnotationSignature},
+	{Key: AnnotationCertificate},
+	{Key: AnnotationIdentity, Meaning: "signer identity of a signed fragment"},
+	{Key: AnnotationIssuer, Meaning: "issuer of the signer identity"},
+	{Key: AnnotationTimestamp, Meaning: "signing time of a fragment"},
+	{Key: AnnotationTimeline, Meaning: "governance transitions of the recorded container, written by the agent and kept by storage across updates"},
+	{Key: AnnotationSuggestRequest, Meaning: "request identifier a pod asks a proposal with, carried onto the proposal"},
+	{Key: AnnotationSuggestKind, Values: []string{"full", "delta"}, Meaning: "kind of proposal a pod asks for"},
+	{Key: AnnotationSuggestionSHA256, Meaning: "digest of the proposed content, compared before a proposal is rewritten"},
+	{Key: AnnotationSuggestionSourceRV, Meaning: "resource version of the learned document a proposal was computed from"},
+	{Key: AnnotationSuggestionVersion, Meaning: "counter raised each time the content of a proposal changes"},
+	{Key: AnnotationCreatedBy, Meaning: "component that wrote a proposal"},
+	{Key: AnnotationExpiresAt, Meaning: "time after which an unaccepted proposal is withdrawn, RFC 3339"},
+	{Key: AnnotationEvidence, Values: []string{"client", "shadow", "both"}, Meaning: "where the traffic behind a proposed ingress fragment was seen, at the client, in the learned document of the target, or both"},
+	{Key: AnnotationPeerSelf, Meaning: "the client of a proposed ingress fragment is the workload itself"},
+	{Key: AnnotationDeltaBaseOnly, Meaning: "sections in which the learned document holds values the governing one lacks and that a proposed overlay fragment leaves to the base fragment, comma separated"},
+	{Key: AnnotationRekorBundle, Meaning: "transparency log bundle of a signed fragment"},
 }
 
 var ImageLabels = []Entry{
 	{Key: ImageLabelSpecVersion, Meaning: "specification version the image implements; OCI label keys take dots, not slashes"},
 	{Key: ImageLabelLibraryVersion, Meaning: "version of the reference library the image was built against"},
-}
-
-var RetiredKeys = []Retired{
-	{Legacy: "kubescape.io/context", Reason: "software bill of materials, pending"},
-	{Legacy: "kubescape.io/node-name", Reason: "software bill of materials, pending"},
-	{Legacy: "kubescape.io/scanner-memory-limit", Reason: "software bill of materials, pending"},
-	{Legacy: "kubescape.io/cloud-account-identifier", Reason: "vendor backend"},
-	{Legacy: "kubescape.io/region", Reason: "vendor backend"},
-	{Legacy: "kubescape.io/cluster", Reason: "vendor backend"},
-	{Legacy: "kubescape.io/host-id", Reason: "vendor backend"},
-	{Legacy: "kubescape.io/host-type", Reason: "vendor backend"},
-	{Legacy: "kubescape.io/artifact-type", Reason: "vendor backend"},
 }

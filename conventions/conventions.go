@@ -4,26 +4,16 @@ import "sync"
 
 type Entry struct {
 	Key     string
-	Legacy  string
 	Values  []string
 	Meaning string
 }
 
 type Kind struct {
-	Name           string
-	Group          string
-	Version        string
-	Resource       string
-	LegacyName     string
-	LegacyGroup    string
-	LegacyVersion  string
-	LegacyResource string
-	SubjectValues  []string
-}
-
-type Retired struct {
-	Legacy string
-	Reason string
+	Name          string
+	Group         string
+	Version       string
+	Resource      string
+	SubjectValues []string
 }
 
 var (
@@ -41,12 +31,9 @@ func indexes() (map[string]int, map[string]int) {
 }
 
 func index(entries []Entry) map[string]int {
-	m := make(map[string]int, 2*len(entries))
+	m := make(map[string]int, len(entries))
 	for i, e := range entries {
 		m[e.Key] = i
-		if e.Legacy != "" {
-			m[e.Legacy] = i
-		}
 	}
 	return m
 }
@@ -69,27 +56,6 @@ func Annotation(key string) (Entry, bool) {
 	return Annotations[i], true
 }
 
-func lookup(key string) (Entry, bool) {
-	if e, ok := Label(key); ok {
-		return e, true
-	}
-	return Annotation(key)
-}
-
-func Current(key string) string {
-	if e, ok := lookup(key); ok {
-		return e.Key
-	}
-	return key
-}
-
-func Legacy(key string) string {
-	if e, ok := lookup(key); ok && e.Legacy != "" {
-		return e.Legacy
-	}
-	return key
-}
-
 func (e Entry) Allows(value string) bool {
 	if len(e.Values) == 0 {
 		return true
@@ -104,18 +70,9 @@ func (e Entry) Allows(value string) bool {
 
 func KindByName(name string) (Kind, bool) {
 	for _, k := range Kinds {
-		if k.Name == name || (k.LegacyName != "" && k.LegacyName == name) {
+		if k.Name == name {
 			return k, true
 		}
 	}
 	return Kind{}, false
-}
-
-func IsRetired(key string) bool {
-	for _, r := range RetiredKeys {
-		if r.Legacy == key {
-			return true
-		}
-	}
-	return false
 }
