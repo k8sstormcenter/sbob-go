@@ -50,6 +50,11 @@ const (
 	LabelHostFragmentBase             = "sbob/host-fragment-base"
 	LabelHostFingerprint              = "sbob/host-fingerprint"
 	LabelBundle                       = "sbob/bundle"
+	LabelFragmentType                 = "sbob/fragment-type"
+	ValueFragmentTypeKernel           = "kernel"
+	ValueFragmentTypeRuntime          = "runtime"
+	ValueFragmentTypeContainer        = "container"
+	ValueFragmentTypeOther            = "other"
 	LabelFragmentClass                = "sbob/fragment-class"
 	ValueFragmentClassBase            = "base"
 	ValueFragmentClassAdmission       = "admission"
@@ -157,7 +162,8 @@ var Labels = []Entry{
 	{Key: LabelHostFragmentBase, Meaning: "reference to the base fragment of a host document"},
 	{Key: LabelHostFingerprint, Meaning: "first 32 hex digits of the SHA-256 of the sbob/host-fingerprint-parts value of the same document; on a learned host fragment (absent on the custom fragment) and on a learned container document"},
 	{Key: LabelBundle, Meaning: "bundle a signed fragment belongs to"},
-	{Key: LabelFragmentClass, Values: []string{"base", "admission", "overlay", "runtime"}, Meaning: "class of a signed fragment"},
+	{Key: LabelFragmentType, Values: []string{"kernel", "runtime", "container", "other"}, Meaning: "type of a fragment"},
+	{Key: LabelFragmentClass, Values: []string{"base", "admission", "overlay"}, Meaning: "class of a fragment within its fragment type"},
 	{Key: LabelVersion, Meaning: "monotonic version of a signed fragment"},
 	{Key: LabelGenerator, Meaning: "tool that produced the document"},
 	{Key: LabelGeneratorRef, Meaning: "revision of the tool that produced the document"},
