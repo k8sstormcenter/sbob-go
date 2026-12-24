@@ -59,7 +59,6 @@ const (
 	ValueFragmentClassBase            = "base"
 	ValueFragmentClassAdmission       = "admission"
 	ValueFragmentClassOverlay         = "overlay"
-	ValueFragmentClassRuntime         = "runtime"
 	LabelVersion                      = "sbob/version"
 	LabelGenerator                    = "sbob/generator"
 	LabelGeneratorRef                 = "sbob/generator-ref"
