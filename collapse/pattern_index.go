@@ -245,7 +245,7 @@ func newOpenPatternIndex(opens []Open, patterns []int) *openPatternIndex {
 	idx := &openPatternIndex{opens: opens, root: &openPatternNode{}, states: make(map[*openPatternNode]bool), next: make(map[*openPatternNode]bool)}
 	for _, pi := range patterns {
 		p := opens[pi].Path
-		if match.CountStarSegments(p) >= 2 {
+		if match.CountStarSegments(p) >= 2 || match.HasSegmentRun(p) {
 			idx.fallback = append(idx.fallback, pi)
 			continue
 		}

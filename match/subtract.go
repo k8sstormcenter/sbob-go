@@ -24,7 +24,7 @@ const (
 
 func ExecVectorMatches(entries []Entry, rt Entry) bool {
 	for _, e := range entries {
-		if !CompareDynamic(e.Path, rt.Path) {
+		if !CompareExecPath(e.Path, rt.Path) {
 			continue
 		}
 		if e.ArgsRegex != nil {
@@ -42,7 +42,7 @@ func ExecVectorMatches(entries []Entry, rt Entry) bool {
 
 func ExecVectorDenied(entries []Entry, rt Entry) bool {
 	for _, e := range entries {
-		if !CompareDynamic(e.Path, rt.Path) {
+		if !CompareExecPath(e.Path, rt.Path) {
 			continue
 		}
 		if e.ArgsRegex != nil {
@@ -60,7 +60,7 @@ func ExecVectorDenied(entries []Entry, rt Entry) bool {
 
 func ExecPathMatches(entries []Entry, rt Entry) bool {
 	for _, e := range entries {
-		if CompareDynamic(e.Path, rt.Path) {
+		if CompareExecPath(e.Path, rt.Path) {
 			return true
 		}
 	}
@@ -73,13 +73,13 @@ func ExecPathDenied(entries []Entry, rt Entry) bool {
 		invoked = rt.Args[0]
 	}
 	for _, e := range entries {
-		if e.ArgsRegex != nil || !CompareDynamic(e.Path, rt.Path) {
+		if e.ArgsRegex != nil || !CompareExecPath(e.Path, rt.Path) {
 			continue
 		}
 		if len(e.Args) == 0 {
 			return true
 		}
-		if len(e.Args) == 2 && e.Args[1] == ExecArgsWildcard && (e.Args[0] == "" || SameExecName(e.Args[0], invoked) || CompareDynamic(e.Args[0], invoked)) {
+		if len(e.Args) == 2 && e.Args[1] == ExecArgsWildcard && (e.Args[0] == "" || SameExecName(e.Args[0], invoked) || CompareExecPath(e.Args[0], invoked)) {
 			return true
 		}
 	}
@@ -126,7 +126,7 @@ func ProcessAdmitted(processes []string, exe string) bool {
 
 func processMatches(processes []string, exe string) bool {
 	for _, p := range processes {
-		if p == exe || CompareDynamic(p, exe) {
+		if p == exe || CompareExecPath(p, exe) {
 			return true
 		}
 	}

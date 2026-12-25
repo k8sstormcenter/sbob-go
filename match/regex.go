@@ -45,6 +45,14 @@ func PathRegexp(pattern string) string {
 			b.WriteString("[^/]+")
 			continue
 		}
+		if seg == SegmentRun {
+			if last {
+				b.WriteString(".+")
+			} else {
+				b.WriteString("[^/]+(?:/[^/]+)*")
+			}
+			continue
+		}
 		if IsSegmentPattern(seg) {
 			b.WriteString(segmentPatternRegexp(seg, "[^/]+", quotePathPart))
 			continue

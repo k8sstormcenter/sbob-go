@@ -4,8 +4,10 @@ import "strings"
 
 // CompareDynamic checks whether `regularPath` is matched by `dynamicPath`.
 // The dynamic path may contain DynamicIdentifier (⋯, exactly-one-segment
-// wildcard) or WildcardIdentifier (*, zero-or-more-segment mid-path /
-// one-or-more-segment trailing wildcard). The node-agent R0002 rule
+// wildcard), SegmentRun (⋯⋯, one-or-more-segment wildcard in any position)
+// or WildcardIdentifier (*, zero-or-more-segment mid-path /
+// one-or-more-segment trailing wildcard). SegmentRun belongs to open paths;
+// exec paths and executables go through CompareExecPath. The node-agent R0002 rule
 // (Files Access Anomalies) uses this at every file-open to decide whether
 // the access is in-profile.
 //
@@ -175,6 +177,10 @@ func CountStarSegments(p string) int {
 	return count
 }
 
+func CompareExecPath(pattern, path string) bool {
+	return !HasSegmentRun(pattern) && CompareDynamic(pattern, path)
+}
+
 // segAt returns the segment of `s` starting at byte offset `pos`,
 // together with the byte index immediately after the segment's trailing
 // `/` (or len(s) if the segment is the last one).
@@ -209,12 +215,22 @@ func compareSegmentsIndex(dynamicPath string, di int, regularPath string, ri int
 		return ri >= rl
 	}
 	dSeg, dNext := SegAt(dynamicPath, di)
-	if dSeg == WildcardIdentifier {
+	if dSeg == SegmentRun && dNext < dl && ri < rl && (HasSegmentRun(dynamicPath[dNext:]) || CountStarSegments(dynamicPath[dNext:]) > 0) {
+		dynamic, regular := SplitPath(dynamicPath[di:]), SplitPath(regularPath[ri:])
+		return compareSegmentsMemo(dynamic, regular, 0, 0, make(map[[2]int]bool, len(dynamic)*len(regular)))
+	}
+	if dSeg == WildcardIdentifier || dSeg == SegmentRun {
 		// Trailing `*` matches one OR MORE remaining segments — never
 		// zero. This is what makes `/etc/*` not match the bare `/etc`
 		// directory, while still matching `/etc/passwd` and deeper.
 		if dNext >= dl {
 			return ri < rl
+		}
+		if dSeg == SegmentRun {
+			if ri >= rl {
+				return false
+			}
+			_, ri = SegAt(regularPath, ri)
 		}
 		// Mid-path `*`: zero-or-more semantics. Try every offset
 		// including ri itself (wildcard consumed zero segments).
@@ -264,7 +280,7 @@ func compareSegmentsMemo(dynamic, regular []string, di, ri int, memo map[[2]int]
 	}
 
 	var result bool
-	if dynamic[di] == WildcardIdentifier {
+	if dynamic[di] == WildcardIdentifier || dynamic[di] == SegmentRun {
 		// Trailing `*` matches one OR MORE remaining segments — never
 		// zero. Identical semantics to the un-memoised form.
 		if di == len(dynamic)-1 {
@@ -274,7 +290,11 @@ func compareSegmentsMemo(dynamic, regular []string, di, ri int, memo map[[2]int]
 			// including i == 0 (wildcard consumed zero segments). The
 			// memoisation cache absorbs the repeated work this loop
 			// would otherwise inflict on re-entrant states.
-			for i := ri; i <= len(regular); i++ {
+			from := ri
+			if dynamic[di] == SegmentRun {
+				from++
+			}
+			for i := from; i <= len(regular); i++ {
 				if compareSegmentsMemo(dynamic, regular, di+1, i, memo) {
 					result = true
 					break

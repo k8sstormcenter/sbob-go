@@ -62,7 +62,7 @@ func regexpsOf(execs []profile.ExecCall) []*match.ExecRegexp {
 
 func execCovered(bound []profile.ExecCall, regexps []*match.ExecRegexp, e *profile.ExecCall) bool {
 	for i := range bound {
-		if !match.CompareDynamic(bound[i].Path, e.Path) {
+		if !match.CompareExecPath(bound[i].Path, e.Path) {
 			continue
 		}
 		if regexps != nil && regexps[i] != nil {
@@ -118,7 +118,7 @@ func execDenied(sub *profile.Subtract, regexps []*match.ExecRegexp, e *profile.E
 	}
 	for i := range sub.Execs {
 		d := &sub.Execs[i]
-		if !match.CompareDynamic(d.Path, e.Path) {
+		if !match.CompareExecPath(d.Path, e.Path) {
 			continue
 		}
 		if regexps != nil && regexps[i] != nil {

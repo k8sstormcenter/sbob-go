@@ -67,12 +67,20 @@ func groupByProcesses(opens []Open) ([]string, map[string][]Open) {
 func analyzeOpenGroup(opens []Open, analyzer *PathAnalyzer, pinned func(string) bool) []Open {
 	dynamicOpens := make(map[string]Open)
 	for _, open := range opens {
+		if match.HasSegmentRun(open.Path) {
+			continue
+		}
 		_, _ = AnalyzeOpen(open.Path, analyzer)
 	}
 
 	for i := range opens {
 		// sbomSet files have to be always present in the dynamicOpens
 		if pinned != nil && pinned(opens[i].Path) {
+			putOpen(dynamicOpens, opens[i].Path, opens[i])
+			continue
+		}
+
+		if match.HasSegmentRun(opens[i].Path) {
 			putOpen(dynamicOpens, opens[i].Path, opens[i])
 			continue
 		}
@@ -135,7 +143,7 @@ func ConsolidateOpens(opens []Open, pinned func(string) bool) []Open {
 		return opens
 	}
 	slices.SortFunc(patternOrder, func(a, b int) int {
-		if d := len(opens[b].Path) - len(opens[a].Path); d != 0 {
+		if d := patternLen(opens[b].Path) - patternLen(opens[a].Path); d != 0 {
 			return d
 		}
 		return strings.Compare(opens[a].Path, opens[b].Path)
@@ -221,6 +229,10 @@ func ConsolidateOpens(opens []Open, pinned func(string) bool) []Open {
 	return out
 }
 
+func patternLen(p string) int {
+	return len(p) - strings.Count(p, match.SegmentRun)*(len(match.SegmentRun)-len(match.WildcardIdentifier))
+}
+
 func mergeOpen(into, from Open) Open {
 	into.Flags = newStringSet(slices.Concat(into.Flags, from.Flags)...).sorted()
 	into.Processes = match.UnionProcesses(into.Processes, from.Processes)
@@ -260,7 +272,7 @@ type segPrefix struct {
 
 func literalPrefixLen(segs []string) int {
 	for i, s := range segs {
-		if s == match.WildcardIdentifier || s == match.DynamicIdentifier {
+		if s == match.WildcardIdentifier || s == match.DynamicIdentifier || s == match.SegmentRun {
 			return i
 		}
 	}
@@ -282,8 +294,20 @@ func segmentsCover(broad, narrow []string) bool {
 			}
 		}
 		return false
+	case match.SegmentRun:
+		if len(broad) == 1 {
+			return len(narrow) >= 1
+		}
+		sure := false
+		for k := 1; k <= len(narrow); k++ {
+			sure = sure || narrow[k-1] != match.WildcardIdentifier
+			if sure && segmentsCover(broad[1:], narrow[k:]) {
+				return true
+			}
+		}
+		return false
 	case match.DynamicIdentifier:
-		if len(narrow) == 0 || narrow[0] == match.WildcardIdentifier {
+		if len(narrow) == 0 || narrow[0] == match.WildcardIdentifier || narrow[0] == match.SegmentRun {
 			return false
 		}
 		return segmentsCover(broad[1:], narrow[1:])

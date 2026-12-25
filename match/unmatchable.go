@@ -37,6 +37,10 @@ func UnmatchablePath(path string) bool {
 	return !CompareDynamic(path, instantiateSegments(path, true))
 }
 
+func UnmatchableExecPath(path string) bool {
+	return HasSegmentRun(path) || UnmatchablePath(path)
+}
+
 func UnmatchableArg(token string) bool {
 	if token == DynamicIdentifier || token == ExecArgsWildcard {
 		return false

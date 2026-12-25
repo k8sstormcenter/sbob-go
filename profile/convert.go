@@ -110,11 +110,11 @@ func validateContainers(errs []error, field string, containers []Container) []er
 
 func validateSections(errs []error, field string, execs []ExecCall, opens []OpenCall, ingress, egress []NetworkNeighbor, subtract *Subtract) []error {
 	for i := range execs {
-		errs = validatePath(errs, fmt.Sprintf("%s.execs[%d].path", field, i), execs[i].Path)
+		errs = validatePath(errs, fmt.Sprintf("%s.execs[%d].path", field, i), execs[i].Path, match.UnmatchableExecPath)
 		errs = validateArgsRegex(errs, fmt.Sprintf("%s.execs[%d].argsRegex", field, i), &execs[i])
 	}
 	for i := range opens {
-		errs = validatePath(errs, fmt.Sprintf("%s.opens[%d].path", field, i), opens[i].Path)
+		errs = validatePath(errs, fmt.Sprintf("%s.opens[%d].path", field, i), opens[i].Path, match.UnmatchablePath)
 		for j, p := range opens[i].Processes {
 			errs = validateProcess(errs, fmt.Sprintf("%s.opens[%d].processes[%d]", field, i, j), p)
 		}
@@ -140,11 +140,11 @@ func validateArgsRegex(errs []error, field string, e *ExecCall) []error {
 	return errs
 }
 
-func validatePath(errs []error, field, path string) []error {
+func validatePath(errs []error, field, path string, unmatchable func(string) bool) []error {
 	if path == "" {
 		return append(errs, &Invalid{Field: field, Reason: "empty path"})
 	}
-	if match.UnmatchablePath(path) {
+	if unmatchable(path) {
 		return append(errs, &DeadEntry{Field: field, Value: path})
 	}
 	return errs
@@ -154,7 +154,7 @@ func validateProcess(errs []error, field, process string) []error {
 	if err := match.CheckProcess(process); err != nil {
 		return append(errs, &Invalid{Field: field, Reason: err.Error()})
 	}
-	if match.UnmatchablePath(process) {
+	if match.UnmatchableExecPath(process) {
 		return append(errs, &DeadEntry{Field: field, Value: process})
 	}
 	name := process[strings.LastIndex(process, "/")+1:]
